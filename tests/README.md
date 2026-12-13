@@ -26,6 +26,14 @@ You can point `DATA_DIR` at another folder. If a data file is missing, its tests
 | `test_student_performance.py` | Processing tasks on the student data: typing, group counts, filters from histogram bins, aggregates, encoding |
 | `test_netflix_titles.py` | Processing tasks on the Netflix data: keys, missing values, explode of countries and genres, parsing dates and durations, and repair of the durations that ended up in `rating` |
 
+| `quality_checks.py` | The 20 conceptual checks from `chatgpt-suggested-tests.md`. Each returns a structured result: status, affected records, evidence, severity, explanation and suggested action |
+| `test_quality_netflix.py`, `test_quality_students.py` | Run those checks and assert the outcome the metadata predicts. They also write `reports/quality-*.json` and `reports/quality-*.md` |
+
+Tests marked `exploratory` cover outcomes the metadata cannot predict, such as chronology,
+group differences and semantic coherence. They assert only that the result is well formed
+and agrees with figures the metadata does state, such as group sizes and overall means.
+The finding itself is written to the report.
+
 Tests marked `inferred` depend on a value format guessed from the sample values in the
 metadata (for example, `date_added` written as "January 1, 2020"). The metadata does not
 state these formats. Their results show whether the samples were representative.

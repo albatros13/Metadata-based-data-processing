@@ -31,10 +31,11 @@ The results are in [EVALUATION.md](EVALUATION.md).
 metadata/      CSVW metadata produced by Metadata Studio (the only input used to write the tests)
 data/          the datasets, revealed after the tests were written
 tests/         the test suite written from the metadata (see tests/README.md)
+reports/       data-quality reports produced by the conceptual checks
 EVALUATION.md  report on what happened when the tests were run on the real data
 ```
 
-The tests fall into three groups:
+The tests fall into four groups:
 
 - **Conformance** (`tests/test_conformance.py`): every statistic in the metadata is
   recomputed from the data, using the computation rules stated in the metadata notes.
@@ -44,6 +45,10 @@ The tests fall into three groups:
 - **Processing** (`tests/test_student_performance.py`, `tests/test_netflix_titles.py`):
   the filters, group-bys, parsing and cleaning steps an analyst would write. Their
   expected results are derived from the metadata.
+- **Conceptual quality checks** (`tests/test_quality_*.py`): the 20 tests suggested in
+  [chatgpt-suggested-tests.md](chatgpt-suggested-tests.md). Each produces a structured
+  result (status, affected records, evidence, severity, suggested action) and writes it
+  to `reports/`.
 
 Tests marked `inferred` depend on value formats guessed from the sample values in the
 metadata, not on anything the metadata states explicitly.

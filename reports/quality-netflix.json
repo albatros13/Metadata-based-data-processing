@@ -1,0 +1,444 @@
+[
+  {
+    "test_id": "netflix-01",
+    "name": "Unique title identifiers",
+    "description": "Every show_id is non-null and identifies exactly one record.",
+    "category": "Duplicate and completeness checks",
+    "kind": "deterministic",
+    "status": "passed",
+    "affected": 0,
+    "severity": "critical",
+    "explanation": "show_id is the record key; nulls or repeats break joins and deduplication.",
+    "suggested_action": "Accept",
+    "evidence": [],
+    "details": {
+      "missing": 0,
+      "duplicated_ids": 0
+    }
+  },
+  {
+    "test_id": "netflix-02",
+    "name": "Valid content types",
+    "description": "type is one of Movie or TV Show.",
+    "category": "Structural and domain constraints",
+    "kind": "deterministic",
+    "status": "passed",
+    "affected": 0,
+    "severity": "critical",
+    "explanation": "Downstream logic (durations, genres) branches on the content type.",
+    "suggested_action": "Accept",
+    "evidence": [],
+    "details": {
+      "observed": {
+        "Movie": 6131,
+        "TV Show": 2676
+      }
+    }
+  },
+  {
+    "test_id": "netflix-03",
+    "name": "Duration consistency",
+    "description": "Movies have durations in minutes; TV Shows in seasons; values are well formed.",
+    "category": "Cross-field consistency",
+    "kind": "deterministic",
+    "status": "failed",
+    "affected": 3,
+    "severity": "high",
+    "explanation": "Duration units must agree with the content type to be comparable; missing or malformed durations cannot be used in runtime analyses.",
+    "suggested_action": "Correct (check whether the duration was shifted into another column)",
+    "evidence": [
+      {
+        "show_id": "s5542",
+        "type": "Movie",
+        "duration": null,
+        "rating": "74 min"
+      },
+      {
+        "show_id": "s5795",
+        "type": "Movie",
+        "duration": null,
+        "rating": "84 min"
+      },
+      {
+        "show_id": "s5814",
+        "type": "Movie",
+        "duration": null,
+        "rating": "66 min"
+      }
+    ],
+    "details": {
+      "missing": 3,
+      "malformed": 0,
+      "cross_type": 0,
+      "season_plural_mismatch": 0,
+      "missing_with_duration_like_rating": 3
+    }
+  },
+  {
+    "test_id": "netflix-04",
+    "name": "Plausible release years",
+    "description": "release_year is an integer in [1888, 2021]; Tukey outliers are flagged as suspicious.",
+    "category": "Structural and domain constraints",
+    "kind": "deterministic",
+    "status": "warning",
+    "affected": 719,
+    "severity": "low",
+    "explanation": "Years outside the observation period or before cinema existed are errors; statistically old titles are plausible (catalogue classics) but worth review.",
+    "suggested_action": "Accept with a documented exception",
+    "evidence": [
+      {
+        "show_id": "s8",
+        "title": "Sankofa",
+        "release_year": "1993"
+      },
+      {
+        "show_id": "s23",
+        "title": "Avvai Shanmughi",
+        "release_year": "1996"
+      },
+      {
+        "show_id": "s25",
+        "title": "Jeans",
+        "release_year": "1998"
+      },
+      {
+        "show_id": "s27",
+        "title": "Minsara Kanavu",
+        "release_year": "1997"
+      },
+      {
+        "show_id": "s42",
+        "title": "Jaws",
+        "release_year": "1975"
+      }
+    ],
+    "details": {
+      "invalid": 0,
+      "suspicious_old_or_new": 719,
+      "tukey_fences": [
+        2004.0,
+        2028.0
+      ]
+    }
+  },
+  {
+    "test_id": "netflix-05",
+    "name": "Netflix addition chronology",
+    "description": "date_added is not earlier than the release year (compared at year granularity).",
+    "category": "Cross-field consistency",
+    "kind": "deterministic",
+    "status": "warning",
+    "affected": 14,
+    "severity": "medium",
+    "explanation": "A title cannot normally be added to the catalogue before it was released; exceptions exist (pre-release deals, wrong release_year of a remake/season).",
+    "suggested_action": "Investigate manually",
+    "evidence": [
+      {
+        "show_id": "s1552",
+        "title": "Hilda",
+        "type": "TV Show",
+        "date_added": "December 14, 2020",
+        "release_year": "2021"
+      },
+      {
+        "show_id": "s1697",
+        "title": "Polly Pocket",
+        "type": "TV Show",
+        "date_added": "November 15, 2020",
+        "release_year": "2021"
+      },
+      {
+        "show_id": "s2921",
+        "title": "Love Is Blind",
+        "type": "TV Show",
+        "date_added": "February 13, 2020",
+        "release_year": "2021"
+      },
+      {
+        "show_id": "s3169",
+        "title": "Fuller House",
+        "type": "TV Show",
+        "date_added": "December 6, 2019",
+        "release_year": "2020"
+      },
+      {
+        "show_id": "s3288",
+        "title": "Maradona in Mexico",
+        "type": "TV Show",
+        "date_added": "November 13, 2019",
+        "release_year": "2020"
+      }
+    ],
+    "details": {
+      "checked": 8797,
+      "unchecked": 10,
+      "unchecked_missing_date": 10,
+      "added_before_release": 14
+    }
+  },
+  {
+    "test_id": "netflix-06",
+    "name": "Valid maturity ratings",
+    "description": "rating belongs to the US film (MPA) or TV Parental Guidelines systems.",
+    "category": "Structural and domain constraints",
+    "kind": "deterministic",
+    "status": "failed",
+    "affected": 3,
+    "severity": "high",
+    "explanation": "Unrecognised ratings break audience filtering; duration-like values indicate a column shift during data entry or export.",
+    "suggested_action": "Correct (move duration-like values to duration)",
+    "evidence": [
+      {
+        "show_id": "s5542",
+        "type": "Movie",
+        "rating": "74 min",
+        "duration": null
+      },
+      {
+        "show_id": "s5795",
+        "type": "Movie",
+        "rating": "84 min",
+        "duration": null
+      },
+      {
+        "show_id": "s5814",
+        "type": "Movie",
+        "rating": "66 min",
+        "duration": null
+      }
+    ],
+    "details": {
+      "missing": 4,
+      "unknown": 3,
+      "duration_like": 3,
+      "unknown_values": [
+        "66 min",
+        "74 min",
+        "84 min"
+      ]
+    }
+  },
+  {
+    "test_id": "netflix-07",
+    "name": "Genre completeness and validity",
+    "description": "listed_in is populated; its comma-separated labels are non-empty, meaningful and not repeated.",
+    "category": "Duplicate and completeness checks",
+    "kind": "deterministic",
+    "status": "passed",
+    "affected": 0,
+    "severity": "medium",
+    "explanation": "Genre labels are used for grouping and recommendation; empty or repeated labels distort genre counts.",
+    "suggested_action": "Accept",
+    "evidence": [],
+    "details": {
+      "missing": 0,
+      "empty_elements": 0,
+      "duplicated_labels": 0,
+      "meaningless_labels": 0,
+      "distinct_labels": 42,
+      "rare_labels": []
+    }
+  },
+  {
+    "test_id": "netflix-08",
+    "name": "Country and production consistency",
+    "description": "Multi-country entries have no empty elements, repeats, malformed or inconsistently spelled names.",
+    "category": "Cross-field consistency",
+    "kind": "deterministic",
+    "status": "warning",
+    "affected": 7,
+    "severity": "medium",
+    "explanation": "Inconsistent country representation splits one country into several groups in per-country statistics; missing country is reported but not an error.",
+    "suggested_action": "Correct (normalise the list separator and names)",
+    "evidence": [
+      {
+        "show_id": "s194",
+        "country": ", South Korea"
+      },
+      {
+        "show_id": "s366",
+        "country": ", France, Algeria"
+      },
+      {
+        "show_id": "s1193",
+        "country": "United Kingdom,"
+      },
+      {
+        "show_id": "s2225",
+        "country": "France, Belgium, Luxembourg, Cambodia,"
+      },
+      {
+        "show_id": "s4654",
+        "country": "United States,"
+      }
+    ],
+    "details": {
+      "missing": 831,
+      "empty_elements": 7,
+      "duplicated_countries": 0,
+      "malformed_names": 0,
+      "inconsistent_spellings": {},
+      "distinct_countries": 122
+    }
+  },
+  {
+    "test_id": "netflix-09",
+    "name": "Duplicate content detection",
+    "description": "Exact duplicates (all fields but show_id) and titles shared by several records, split into probable duplicates (same type and release year) and different productions.",
+    "category": "Duplicate and completeness checks",
+    "kind": "deterministic",
+    "status": "failed",
+    "affected": 13,
+    "severity": "medium",
+    "explanation": "Duplicates inflate catalogue counts; but different productions can share a title, so records are never deleted automatically.",
+    "suggested_action": "Investigate manually",
+    "evidence": [
+      {
+        "title": "love in a puff",
+        "records": [
+          {
+            "show_id": "s160",
+            "type": "Movie",
+            "release_year": "2010",
+            "country": "Hong Kong"
+          },
+          {
+            "show_id": "s7346",
+            "type": "Movie",
+            "release_year": "2010",
+            "country": "Hong Kong"
+          }
+        ]
+      },
+      {
+        "title": "esperando la carroza",
+        "records": [
+          {
+            "show_id": "s304",
+            "type": "Movie",
+            "release_year": "1985",
+            "country": "Argentina"
+          },
+          {
+            "show_id": "s6706",
+            "type": "Movie",
+            "release_year": "1985",
+            "country": "Argentina"
+          }
+        ]
+      },
+      {
+        "title": "sin senos s\u00ed hay para\u00edso",
+        "records": [
+          {
+            "show_id": "s1271",
+            "type": "TV Show",
+            "release_year": "2018",
+            "country": "United States, Colombia"
+          },
+          {
+            "show_id": "s8023",
+            "type": "TV Show",
+            "release_year": "2018",
+            "country": "United States, Colombia"
+          }
+        ]
+      },
+      {
+        "title": "consequences",
+        "records": [
+          {
+            "show_id": "s3372",
+            "type": "Movie",
+            "release_year": "2014",
+            "country": "Turkey"
+          },
+          {
+            "show_id": "s6530",
+            "type": "Movie",
+            "release_year": "2014",
+            "country": "Turkey"
+          }
+        ]
+      },
+      {
+        "title": "fullmetal alchemist",
+        "records": [
+          {
+            "show_id": "s5034",
+            "type": "Movie",
+            "release_year": "2017",
+            "country": "Japan"
+          },
+          {
+            "show_id": "s5096",
+            "type": "TV Show",
+            "release_year": "2003",
+            "country": "Japan"
+          }
+        ]
+      }
+    ],
+    "details": {
+      "exact_duplicates": 1,
+      "shared_title_groups": 6,
+      "shared_titles": [
+        "consequences",
+        "death note",
+        "esperando la carroza",
+        "fullmetal alchemist",
+        "love in a puff",
+        "sin senos s\u00ed hay para\u00edso"
+      ],
+      "probable_duplicate_groups": [
+        "consequences",
+        "esperando la carroza",
+        "love in a puff",
+        "sin senos s\u00ed hay para\u00edso"
+      ],
+      "different_production_groups": 2
+    }
+  },
+  {
+    "test_id": "netflix-10",
+    "name": "Metadata coherence",
+    "description": "Heuristic semantic checks: genre family vs type, series vocabulary in movie descriptions, children's genres with adult ratings.",
+    "category": "Semantic and analytical validation",
+    "kind": "semantic",
+    "status": "warning",
+    "affected": 12,
+    "severity": "low",
+    "explanation": "Contradictory attribute combinations suggest mis-typed records; the heuristics have false positives (e.g. a film about a TV series) and need human review.",
+    "suggested_action": "Investigate manually",
+    "evidence": [
+      {
+        "reason": "movie_described_as_series",
+        "show_id": "s319",
+        "type": "Movie",
+        "rating": "TV-MA",
+        "listed_in": "Documentaries, International Movies",
+        "description": "Max S. reveals how he built a drug empire from his childhood bedroom in this story that inspired the series \"How to Sell Drugs Online (Fast).\""
+      },
+      {
+        "reason": "movie_described_as_series",
+        "show_id": "s399",
+        "type": "Movie",
+        "rating": "TV-MA",
+        "listed_in": "Horror Movies, International Movies, Thrillers",
+        "description": "Tragedy, betrayal and a mysterious discovery fuel a woman's vengeance for the loss of her tribe and family in this special episode of \"Kingdom.\""
+      },
+      {
+        "reason": "kids_genre_with_adult_rating",
+        "show_id": "s1031",
+        "type": "Movie",
+        "rating": "TV-MA",
+        "listed_in": "Children & Family Movies, Comedies, Dramas",
+        "description": "When their parents' marriage threatens to crumble, the teenage Salazar siblings plot to reconcile them before their 20th wedding anniversary."
+      }
+    ],
+    "details": {
+      "movie_described_as_series": 11,
+      "kids_genre_with_adult_rating": 1
+    }
+  }
+]

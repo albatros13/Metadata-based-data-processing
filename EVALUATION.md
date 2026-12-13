@@ -4,6 +4,17 @@
 **Metadata tool:** Metadata Studio 2.0 (CSVW profiles in `metadata/`)
 **Datasets:** `data/StudentsPerformance.csv`, `data/netflix_titles.csv`
 
+The evaluation has two parts:
+
+- **Part 1:** a test suite I designed from the metadata (302 tests). It was written before
+  the data was available.
+- **Part 2:** the 20 conceptual data-quality tests suggested in
+  [chatgpt-suggested-tests.md](chatgpt-suggested-tests.md), implemented using only the
+  metadata (21 tests). They were added after Part 1; see Part 2 for how this was kept
+  independent of the data.
+
+# Part 1: metadata conformance and processing tests
+
 ## Procedure
 
 1. The test suite in `tests/` was written using only the two metadata files, before the data was available.
@@ -15,7 +26,7 @@
    ```
    (Python 3.14.4, pytest 9 in `.venv`.)
 
-## Overall result
+## Part 1 result
 
 | Outcome | Count |
 |---|---|
@@ -145,19 +156,201 @@ rendition.
 | `test_string_lengths` × 4 (`release_year`, `math score`, `reading score`, `writing score`) | The metadata gives no length statistics for numeric columns. This is by design. |
 | `test_largest_missing_counts[StudentsPerformance.csv]` | The student data has no missing values, so the description has no such sentence. The related test `test_columns_with_missing_values` passed on the "No missing values were found" branch. |
 
-## Observations not covered by the tests
+# Part 2: conceptual data-quality tests
+
+## Procedure
+
+1. The 20 tests in `chatgpt-suggested-tests.md` (10 per dataset) were implemented in
+   `tests/quality_checks.py` (the checks) and in `tests/test_quality_netflix.py` and
+   `tests/test_quality_students.py` (the tests).
+2. Every expected outcome was derived from the metadata files only. Recognised values
+   come from the metadata's complete frequency lists, or from general domain knowledge
+   (US film and TV rating codes, the earliest possible film year). The data was in
+   `data/` at the time, but the checks were not tuned to it.
+3. Each check produces the structured result that section 4 of the document asks for:
+   - status (passed / failed / warning / inconclusive);
+   - number of affected records;
+   - up to 5 example records as evidence;
+   - severity;
+   - explanation;
+   - suggested action;
+   - kind (deterministic / statistical / semantic).
+
+   The results are written to `reports/quality-netflix.{json,md}` and
+   `reports/quality-students.{json,md}`.
+4. **What a pytest pass means here.** A test passes when the check's outcome matches what
+   the metadata predicts. It does **not** mean the data is clean. For example,
+   `test_06_valid_maturity_ratings` *passes* because the rating check *fails*, exactly
+   as the metadata predicted.
+5. **Two levels of prediction.**
+   - **Predicted:** the metadata determines the outcome, so the test asserts the status
+     and the affected count.
+   - **`exploratory`:** the metadata cannot determine the outcome (chronology, group
+     differences, semantic coherence). The test asserts only that the result is well
+     formed and agrees with figures the metadata does state, such as missing counts,
+     group sizes, and group means that add back up to the overall mean. The finding
+     itself is recorded in the report.
+6. The tests ran once, and nothing was changed afterwards.
+
+## Part 2 result
+
+All **21 of 21** tests passed: 10 per dataset, plus one `inferred` check that every
+`date_added` value parses. Every outcome the metadata predicted occurred exactly.
+
+| Dataset | Tests | Outcome predicted from metadata | Exploratory |
+|---|---|---|---|
+| Netflix | 11 | 6 (tests 1, 2, 3, 4, 6, 9) + 1 inferred | 4 (tests 5, 7, 8, 10) |
+| Students | 10 | 5 (tests 1, 2, 3, 4, 10) | 5 (tests 5, 6, 7, 8, 9) |
+
+### Data-quality findings: Netflix
+
+| # | Test | Status | Affected | Predicted from metadata? |
+|---|---|---|---|---|
+| 1 | Unique title identifiers | passed | 0 | Yes: `unique_count` = rows, 0 missing |
+| 2 | Valid content types | passed | 0 | Yes: complete frequency list has only Movie and TV Show |
+| 3 | Duration consistency | **failed** | 3 | Yes: `duration` has 3 missing values |
+| 4 | Plausible release years | warning | 719 | Yes: count and cut-offs both come from the metadata (see below) |
+| 5 | Netflix addition chronology | warning | 14 | Partly: only the 10 unverifiable records (missing `date_added`) |
+| 6 | Valid maturity ratings | **failed** | 3 | Yes: "66 min", "74 min", "84 min" are in the complete frequency list |
+| 7 | Genre completeness and validity | passed | 0 | Partly: only that no `listed_in` value is missing |
+| 8 | Country consistency | warning | 7 | Partly: only the 831 missing values |
+| 9 | Duplicate content detection | **failed** | 13 | Partly: "Consequences" is a repeated title (the mode, ×2) |
+| 10 | Metadata coherence | warning | 12 | No |
+
+What the checks found:
+
+- **Tests 3 and 6: the same 3 rows.** The 3 records with no `duration` are exactly the 3
+  movies whose `rating` holds "66 min", "74 min" or "84 min". The check suggests moving
+  the values back. The metadata already pointed to this (see Part 1, section 4).
+- **Test 4: old titles are flagged, but none is invalid.** No release year is invalid,
+  since all fall between 1925 and 2021. The 719 flagged titles are statistical outliers:
+  release years before 2004. The cut-off comes from the metadata's quartiles
+  (Q1 = 2013, Q3 = 2019, so the lower cut-off is 2013 − 1.5 × 6 = 2004). The 719 is the
+  metadata's own outlier count. They are plausible catalogue classics, so the suggested
+  action is to accept them with a documented exception.
+- **Test 5: 14 titles were added before their release year.** All 5 examples in the
+  report are TV shows added in the year before their `release_year`, e.g. *Fuller House*, added in
+  December 2019 with release year 2020. For a TV show, `release_year` probably means
+  the latest season, so this is a matter of meaning rather than an error. The other
+  8,783 dated records are consistent; the 10 records with no `date_added` could not be
+  checked.
+- **Test 8: 7 country lists have empty elements**, for example `", South Korea"`,
+  `"United Kingdom,"` and `"France, Belgium, Luxembourg, Cambodia,"`. No inconsistent
+  spellings or repeated countries were found among the 122 distinct country names.
+  **The metadata could not reveal this**: only whole cell values are profiled, and these
+  leading or trailing commas are on rare values outside the top-20 frequency list.
+- **Test 9: one exact duplicate and six shared titles.**
+  - *Consequences* (s3372 and s6530) is an **exact duplicate**: every field except
+    `show_id` is identical.
+  - 6 titles are shared by more than one record, when titles are compared ignoring case
+    and extra spaces.
+  - 4 of them are probable duplicates, with the same type and release year:
+    *Consequences*, *Love in a Puff*, *Esperando la carroza* and
+    *Sin senos sí hay paraíso*.
+  - 2 are different productions sharing a title: *Death Note* and
+    *Fullmetal Alchemist* (a 2017 movie and a 2003 TV show).
+  - The metadata compares text case-sensitively, so it reveals only *Consequences*.
+    The other three probable duplicates differ in case or spacing and appear only when
+    titles are normalised.
+- **Test 10: 12 records flagged for review.**
+  - 11 are movies whose description uses series words. The two examples in the report
+    are a spin-off and a special: one movie inspired "the series …", the other is a
+    "special episode of *Kingdom*". The other 9 were not inspected.
+  - 1 record is in "Children & Family Movies" but is rated TV-MA.
+  - As the document intends, these need human review. The two series-word examples
+    shown are false positives.
+
+### Data-quality findings: Students Performance
+
+| # | Test | Status | Affected | Predicted from metadata? |
+|---|---|---|---|---|
+| 1 | Score range validity | passed | 0 | Yes: min/max of each score lie within 0–100 |
+| 2 | Categorical domain validity | passed | 0 | Yes for the categories; stray spaces could not be predicted |
+| 3 | Missing student attributes | passed | 0 | Yes: 0 missing values |
+| 4 | Duplicate student records | warning | 6 | Partly: 0 exact duplicates; near duplicates not predictable |
+| 5 | Cross-subject consistency | warning | 2 | No (only the mean differences between subjects) |
+| 6 | Test preparation and performance | passed | 0 | No (group sizes and the means do agree with the metadata) |
+| 7 | Parental education and performance | passed | 0 | Partly: no group under 30 (smallest is 59) |
+| 8 | Lunch status and performance | passed | 0 | No (group sizes and the means do agree with the metadata) |
+| 9 | Gender and subject performance | passed | 0 | No (group sizes and the means do agree with the metadata) |
+| 10 | Group-level sample adequacy | warning | 128 | Yes: group A underrepresented; at least 2 small cells (see below) |
+
+What the checks found:
+
+- **Test 4: 3 near-duplicate pairs (6 records).** In each pair the demographic values
+  are identical and every score differs by at most 1 point. There are no exact
+  duplicates. The metadata notes that rows are records, not necessarily unique people,
+  so the pairs are reported rather than removed.
+- **Test 5: 2 records with an unusual gap between subjects.** Reading and writing scores
+  are highly correlated (r = 0.955), so a gap of 13 or 14 points between them exceeds
+  3 standard deviations of the difference. Only 5 students (0.5%) have the same score
+  in all three subjects, which is not unusual.
+- **Tests 6, 8 and 9: no unusually strong group difference.** "Large" here means an
+  effect size of at least 0.8. All differences below are clear (p < 10⁻⁷), but they are
+  associations, not causes, and the report says so.
+
+  | Comparison | Math | Reading | Writing |
+  |---|---|---|---|
+  | Test preparation (completed − none) | +5.6 (small) | +7.4 (medium) | +9.9 (medium) |
+  | Lunch (standard − free/reduced) | +11.1 (medium, d = 0.78) | +7.0 (small) | +7.8 (medium) |
+  | Gender (female − male) | −5.1 (small) | +7.1 (medium) | +9.2 (medium) |
+
+  The gender difference is **subject-specific**: males score higher in math, and
+  females in reading and writing. The lunch difference in math comes close to the
+  "large" threshold.
+- **Test 7: parental education explains little.** It accounts for 3–7% of the variance
+  in scores. The ranking of group means is identical for all three subjects: master's,
+  bachelor's, associate's, some college, some high school, high school. "Some high
+  school" ranks above "high school", which is worth noting but does not indicate an
+  error.
+- **Test 10: imbalanced groups.**
+  - Group A makes up 8.9% of students, below half of an even share (10%).
+  - 7 of the 24 gender × lunch × parental-education cells have fewer than 30 students,
+    128 students in total. The smallest is male / free-reduced lunch / master's degree,
+    with 10 students.
+  - The metadata guaranteed this before the data was seen. The 59 "master's degree"
+    and 118 "bachelor's degree" students are each split over 4 gender × lunch cells,
+    so each level must have a cell with at most 14 and at most 29 students
+    respectively. The data has 10 and 22.
+
+## What Part 2 shows about the metadata
+
+1. **Deterministic domain and completeness checks are fully predictable.** For tests on
+   identifiers, types, ranges, categories, ratings and missing values, the metadata gave
+   the exact outcome, including the affected count. A data steward could have filed the
+   `rating` and `duration` defects without access to the data.
+2. **The metadata's distribution statistics helped plan the analysis.** Quartiles and
+   outlier counts predicted the release-year warning exactly. Category counts were
+   enough to prove that some subgroups would be too small, so analysts could be warned
+   before running any comparison.
+3. **Checks that combine columns could not be predicted.** These are chronology, duration
+   against type, near duplicates, subject gaps, group differences and semantic
+   coherence. The metadata profiles each column separately and has no
+   cross-tabulations, so these outcomes could only be found in the data. This is
+   inherent to per-column profiling, and is the main gap for federated use.
+4. **Problems inside a cell value are invisible to the metadata.** The country lists
+   with empty elements (Netflix 8) and the duplicate titles that differ only in case
+   (Netflix 9) were not detectable. The frequency lists show only the 20 most common
+   whole values, and text is compared case-sensitively. A per-column summary of
+   comma-separated items, or a case-insensitive distinct count, would have exposed both.
+
+# Observations not covered by the tests
 
 - `netflix_titles.csv` holds 8,810 LF characters but only 8,808 CSV records (header plus
   8,807 rows). This means some quoted fields contain line breaks. The metadata does not
   mention them. They were parsed correctly, and the row count matched.
 - Neither file has a byte-order mark. Both decode as strict UTF-8, as the metadata states.
 
-## Conclusion
+# Conclusion
+
+**Combined result:** 316 passed, 2 failed, 5 skipped (323 tests).
 
 For these two datasets the metadata was accurate and complete enough to write correct
 processing code without seeing the data:
 
-- 295 of 297 tests that ran passed.
+- 295 of 297 Part 1 tests that ran passed.
+- All 21 Part 2 tests passed: every data-quality outcome that the metadata could
+  predict occurred exactly as predicted.
 - Every numeric, frequency and completeness claim was reproduced exactly.
 - The only discrepancy is that the dialect's line terminator does not match the original
   files. This comes from not saying which file the dialect describes, not from a profiling
@@ -165,6 +358,10 @@ processing code without seeing the data:
 - The detailed frequency lists, together with clearly written computation rules, were
   enough to find and repair a real data-quality problem: durations shifted into the
   `rating` column.
+- The conceptual tests marked the limit. Problems that span several columns or sit
+  inside a cell value (14 chronology exceptions, 7 malformed country lists, 1 exact and
+  3 case-variant duplicate titles, near-duplicate students) could only be found in the
+  data. Cross-column summaries would close much of this gap.
 
 **Limitations:**
 
@@ -172,3 +369,9 @@ processing code without seeing the data:
 - The tests were written by the same agent that designed the checks, so some test choices
   may reflect what the metadata exposes rather than what a typical user needs.
 - No multi-table, spreadsheet or privacy-controlled case was covered.
+- The Part 2 thresholds are my own choices: small group under 30, extreme gap over
+  3 standard deviations, large effect at d ≥ 0.8, eta² ≥ 0.14. The semantic heuristics
+  in Netflix test 10 have known false positives.
+- Part 2 was written after Part 1 had been run on the data. Its expectations use only
+  the metadata, but I had already seen some details of the raw files, so it is not as
+  strictly blind as Part 1.
