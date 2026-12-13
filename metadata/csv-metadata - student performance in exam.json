@@ -1,0 +1,902 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "@type": "TableGroup",
+  "dc:title": "Student performance in Exams",
+  "dc:description": "This CSV dataset contains 1 table and 1,000 records in total. Each worksheet or CSV table is profiled separately. Rows represent records; they do not necessarily represent unique people or independent observations.\n\nTable “StudentsPerformance.csv” has 1,000 rows and 8 columns. The columns include gender, race/ethnicity, parental level of education, lunch, test preparation course, math score, reading score, writing score. Inferred column types: 3 integer columns, 5 text columns.\n\nCompleteness: 0 of 8,000 cells are missing (0.00%). No missing values were found under the configured missing-value rules.\n\nNumeric summaries: “math score” ranges from 0 to 100, with a mean of 66.089 across 1,000 available values; “reading score” ranges from 17 to 100, with a mean of 69.169 across 1,000 available values; “writing score” ranges from 10 to 100, with a mean of 68.054 across 1,000 available values.\n\nThis description is based on the observed file contents and configured import settings. Technical types and summary statistics do not establish the meaning of variables, measurement units, representativeness, or suitability for a research question. Numeric summaries use available values only; no imputation or privacy controls have been applied.",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "headerRowCount": 1,
+    "quoteChar": "\"",
+    "doubleQuote": true,
+    "lineTerminators": [
+      "\r\n"
+    ],
+    "trim": false,
+    "skipBlankRows": false
+  },
+  "https://github.com/CM-04/metadata-studio#source_import": {
+    "https://github.com/CM-04/metadata-studio#format": "CSV",
+    "https://github.com/CM-04/metadata-studio#encoding": "utf-8",
+    "https://github.com/CM-04/metadata-studio#delimiter": ",",
+    "https://github.com/CM-04/metadata-studio#decimal_separator": ".",
+    "https://github.com/CM-04/metadata-studio#missing_tokens": []
+  },
+  "notes": [
+    {
+      "rdfs:comment": "Profiles describe the imported source tables. Relative table URLs name normalized CSV renditions."
+    },
+    {
+      "rdfs:comment": "The titles property gives the header in the normalized CSV. The source_header annotation gives the input header."
+    },
+    {
+      "rdfs:comment": "Blank and whitespace-only source cells and configured missing tokens are treated as missing."
+    },
+    {
+      "rdfs:comment": "Normalized CSVs use UTF-8 NFC, blank fields for missing values, decimal points, lowercase booleans and ISO dates and times."
+    },
+    {
+      "rdfs:comment": "Absent statistical annotations are undefined or inapplicable. Observed extrema describe this file."
+    },
+    {
+      "rdfs:comment": "Rows are records, not necessarily unique people or patients."
+    },
+    {
+      "rdfs:comment": "Data types are technical estimates; meaning, measurement scale and units are not inferred from the values."
+    },
+    {
+      "rdfs:comment": "Frequencies show up to 20 values per column; this is an output limit, not a privacy control."
+    },
+    {
+      "rdfs:comment": "The first row is treated as the header. CSV fields containing only whitespace count as missing."
+    },
+    {
+      "rdfs:comment": "Column frequencies, distinctness and modes compare NFC-normalized, trimmed, case-sensitive text representations of non-missing cells. Ratios and proportions use non-missing cells as denominator. Repeated modes are capped at 20. With no repeated value, the mode list is empty."
+    },
+    {
+      "rdfs:comment": "Duplicate rows are occurrences after the first identical row, comparing all trimmed text cells and treating all recognized missing values as equal."
+    },
+    {
+      "rdfs:comment": "Numeric quantiles use linear interpolation at (n - 1) times the probability. Sample variance and standard deviation use n - 1 and require at least two observations. Numeric results beyond the supported floating-point range can be unavailable."
+    },
+    {
+      "rdfs:comment": "Numeric histograms use up to 10 equal-width bins, left-closed and right-open except that the last includes the observed maximum. A constant numeric column has one bin."
+    },
+    {
+      "rdfs:comment": "Tukey outlier counts include values strictly below Q1 - 1.5 times the IQR or above Q3 + 1.5 times the IQR. These are distributional flags, not confirmed errors. String lengths count Unicode code points after trimming; boolean counts combine case variants of true and false."
+    }
+  ],
+  "https://github.com/CM-04/metadata-studio#generator": "Metadata Studio 2.0",
+  "https://github.com/CM-04/metadata-studio#statistics_version": 2,
+  "https://github.com/CM-04/metadata-studio#generation_method": "deterministic_profiling_and_templates",
+  "https://github.com/CM-04/metadata-studio#privacy_controls_applied": false,
+  "https://github.com/CM-04/metadata-studio#table_count": 1,
+  "https://github.com/CM-04/metadata-studio#total_rows": 1000,
+  "https://github.com/CM-04/metadata-studio#total_cells": 8000,
+  "https://github.com/CM-04/metadata-studio#missing_count": 0,
+  "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+  "https://github.com/CM-04/metadata-studio#non_missing_count": 8000,
+  "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+  "tables": [
+    {
+      "url": "table-1.csv",
+      "dc:title": "StudentsPerformance.csv",
+      "tableSchema": {
+        "null": "",
+        "columns": [
+          {
+            "name": "gender",
+            "titles": "gender",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "gender",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 1000,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 2,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.002,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "female"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 518,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "female",
+                "https://github.com/CM-04/metadata-studio#count": 518,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.518
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "male",
+                "https://github.com/CM-04/metadata-studio#count": 482,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.482
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": false,
+            "https://github.com/CM-04/metadata-studio#min_length": 4,
+            "https://github.com/CM-04/metadata-studio#max_length": 6
+          },
+          {
+            "name": "column_2",
+            "titles": "race/ethnicity",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "race/ethnicity",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 1000,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 5,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.005,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "group C"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 319,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "group C",
+                "https://github.com/CM-04/metadata-studio#count": 319,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.319
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "group D",
+                "https://github.com/CM-04/metadata-studio#count": 262,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.262
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "group B",
+                "https://github.com/CM-04/metadata-studio#count": 190,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.19
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "group E",
+                "https://github.com/CM-04/metadata-studio#count": 140,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.14
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "group A",
+                "https://github.com/CM-04/metadata-studio#count": 89,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.089
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": false,
+            "https://github.com/CM-04/metadata-studio#min_length": 7,
+            "https://github.com/CM-04/metadata-studio#max_length": 7
+          },
+          {
+            "name": "column_3",
+            "titles": "parental level of education",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "parental level of education",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 1000,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 6,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.006,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "some college"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 226,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "some college",
+                "https://github.com/CM-04/metadata-studio#count": 226,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.226
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "associate's degree",
+                "https://github.com/CM-04/metadata-studio#count": 222,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.222
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "high school",
+                "https://github.com/CM-04/metadata-studio#count": 196,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.196
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "some high school",
+                "https://github.com/CM-04/metadata-studio#count": 179,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.179
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "bachelor's degree",
+                "https://github.com/CM-04/metadata-studio#count": 118,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.118
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "master's degree",
+                "https://github.com/CM-04/metadata-studio#count": 59,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.059
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": false,
+            "https://github.com/CM-04/metadata-studio#min_length": 11,
+            "https://github.com/CM-04/metadata-studio#max_length": 18
+          },
+          {
+            "name": "lunch",
+            "titles": "lunch",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "lunch",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 1000,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 2,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.002,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "standard"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 645,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "standard",
+                "https://github.com/CM-04/metadata-studio#count": 645,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.645
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "free/reduced",
+                "https://github.com/CM-04/metadata-studio#count": 355,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.355
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": false,
+            "https://github.com/CM-04/metadata-studio#min_length": 8,
+            "https://github.com/CM-04/metadata-studio#max_length": 12
+          },
+          {
+            "name": "column_5",
+            "titles": "test preparation course",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "test preparation course",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 1000,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 2,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.002,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "none"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 642,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "none",
+                "https://github.com/CM-04/metadata-studio#count": 642,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.642
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "completed",
+                "https://github.com/CM-04/metadata-studio#count": 358,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.358
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": false,
+            "https://github.com/CM-04/metadata-studio#min_length": 4,
+            "https://github.com/CM-04/metadata-studio#max_length": 9
+          },
+          {
+            "name": "column_6",
+            "titles": "math score",
+            "datatype": "integer",
+            "https://github.com/CM-04/metadata-studio#source_header": "math score",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "integer",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 1000,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 81,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.081,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "65"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 36,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "65",
+                "https://github.com/CM-04/metadata-studio#count": 36,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.036
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "62",
+                "https://github.com/CM-04/metadata-studio#count": 35,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.035
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "59",
+                "https://github.com/CM-04/metadata-studio#count": 32,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.032
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "69",
+                "https://github.com/CM-04/metadata-studio#count": 32,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.032
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "61",
+                "https://github.com/CM-04/metadata-studio#count": 27,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.027
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "73",
+                "https://github.com/CM-04/metadata-studio#count": 27,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.027
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "63",
+                "https://github.com/CM-04/metadata-studio#count": 26,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.026
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "67",
+                "https://github.com/CM-04/metadata-studio#count": 26,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.026
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "68",
+                "https://github.com/CM-04/metadata-studio#count": 26,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.026
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "71",
+                "https://github.com/CM-04/metadata-studio#count": 26,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.026
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "58",
+                "https://github.com/CM-04/metadata-studio#count": 25,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.025
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "74",
+                "https://github.com/CM-04/metadata-studio#count": 25,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.025
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "53",
+                "https://github.com/CM-04/metadata-studio#count": 24,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "66",
+                "https://github.com/CM-04/metadata-studio#count": 24,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "77",
+                "https://github.com/CM-04/metadata-studio#count": 24,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "79",
+                "https://github.com/CM-04/metadata-studio#count": 22,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.022
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "81",
+                "https://github.com/CM-04/metadata-studio#count": 22,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.022
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "75",
+                "https://github.com/CM-04/metadata-studio#count": 21,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.021
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "76",
+                "https://github.com/CM-04/metadata-studio#count": 21,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.021
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "64",
+                "https://github.com/CM-04/metadata-studio#count": 20,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#minimum": 0,
+            "https://github.com/CM-04/metadata-studio#maximum": 100,
+            "https://github.com/CM-04/metadata-studio#mean": 66.089,
+            "https://github.com/CM-04/metadata-studio#median": 66,
+            "https://github.com/CM-04/metadata-studio#quantiles": {
+              "https://github.com/CM-04/metadata-studio#p05": 40.95,
+              "https://github.com/CM-04/metadata-studio#p25": 57,
+              "https://github.com/CM-04/metadata-studio#p50": 66,
+              "https://github.com/CM-04/metadata-studio#p75": 77,
+              "https://github.com/CM-04/metadata-studio#p95": 90.05
+            },
+            "https://github.com/CM-04/metadata-studio#range_width": 100,
+            "https://github.com/CM-04/metadata-studio#interquartile_range": 20,
+            "https://github.com/CM-04/metadata-studio#sample_standard_deviation": 15.163080096009452,
+            "https://github.com/CM-04/metadata-studio#sample_variance": 229.918997997998,
+            "https://github.com/CM-04/metadata-studio#histogram": [
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 0,
+                "https://github.com/CM-04/metadata-studio#upper": 10,
+                "https://github.com/CM-04/metadata-studio#count": 2
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 10,
+                "https://github.com/CM-04/metadata-studio#upper": 20,
+                "https://github.com/CM-04/metadata-studio#count": 2
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 20,
+                "https://github.com/CM-04/metadata-studio#upper": 30,
+                "https://github.com/CM-04/metadata-studio#count": 10
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 30,
+                "https://github.com/CM-04/metadata-studio#upper": 40,
+                "https://github.com/CM-04/metadata-studio#count": 26
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 40,
+                "https://github.com/CM-04/metadata-studio#upper": 50,
+                "https://github.com/CM-04/metadata-studio#count": 95
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 50,
+                "https://github.com/CM-04/metadata-studio#upper": 60,
+                "https://github.com/CM-04/metadata-studio#count": 188
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 60,
+                "https://github.com/CM-04/metadata-studio#upper": 70,
+                "https://github.com/CM-04/metadata-studio#count": 268
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 70,
+                "https://github.com/CM-04/metadata-studio#upper": 80,
+                "https://github.com/CM-04/metadata-studio#count": 216
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 80,
+                "https://github.com/CM-04/metadata-studio#upper": 90,
+                "https://github.com/CM-04/metadata-studio#count": 135
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 90,
+                "https://github.com/CM-04/metadata-studio#upper": 100,
+                "https://github.com/CM-04/metadata-studio#count": 58
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#zero_count": 1,
+            "https://github.com/CM-04/metadata-studio#negative_count": 0,
+            "https://github.com/CM-04/metadata-studio#tukey_outlier_count": 8
+          },
+          {
+            "name": "column_7",
+            "titles": "reading score",
+            "datatype": "integer",
+            "https://github.com/CM-04/metadata-studio#source_header": "reading score",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "integer",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 1000,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 72,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.072,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "72"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 34,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "72",
+                "https://github.com/CM-04/metadata-studio#count": 34,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.034
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "74",
+                "https://github.com/CM-04/metadata-studio#count": 33,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.033
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "64",
+                "https://github.com/CM-04/metadata-studio#count": 32,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.032
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "67",
+                "https://github.com/CM-04/metadata-studio#count": 30,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.03
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "73",
+                "https://github.com/CM-04/metadata-studio#count": 30,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.03
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "58",
+                "https://github.com/CM-04/metadata-studio#count": 28,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.028
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "66",
+                "https://github.com/CM-04/metadata-studio#count": 27,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.027
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "78",
+                "https://github.com/CM-04/metadata-studio#count": 27,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.027
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "70",
+                "https://github.com/CM-04/metadata-studio#count": 26,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.026
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "75",
+                "https://github.com/CM-04/metadata-studio#count": 26,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.026
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "84",
+                "https://github.com/CM-04/metadata-studio#count": 26,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.026
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "76",
+                "https://github.com/CM-04/metadata-studio#count": 25,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.025
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "81",
+                "https://github.com/CM-04/metadata-studio#count": 25,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.025
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "61",
+                "https://github.com/CM-04/metadata-studio#count": 24,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "77",
+                "https://github.com/CM-04/metadata-studio#count": 24,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "68",
+                "https://github.com/CM-04/metadata-studio#count": 23,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.023
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "62",
+                "https://github.com/CM-04/metadata-studio#count": 22,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.022
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "60",
+                "https://github.com/CM-04/metadata-studio#count": 21,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.021
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "63",
+                "https://github.com/CM-04/metadata-studio#count": 20,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "71",
+                "https://github.com/CM-04/metadata-studio#count": 20,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#minimum": 17,
+            "https://github.com/CM-04/metadata-studio#maximum": 100,
+            "https://github.com/CM-04/metadata-studio#mean": 69.169,
+            "https://github.com/CM-04/metadata-studio#median": 70,
+            "https://github.com/CM-04/metadata-studio#quantiles": {
+              "https://github.com/CM-04/metadata-studio#p05": 44,
+              "https://github.com/CM-04/metadata-studio#p25": 59,
+              "https://github.com/CM-04/metadata-studio#p50": 70,
+              "https://github.com/CM-04/metadata-studio#p75": 79,
+              "https://github.com/CM-04/metadata-studio#p95": 92
+            },
+            "https://github.com/CM-04/metadata-studio#range_width": 83,
+            "https://github.com/CM-04/metadata-studio#interquartile_range": 20,
+            "https://github.com/CM-04/metadata-studio#sample_standard_deviation": 14.600191937252216,
+            "https://github.com/CM-04/metadata-studio#sample_variance": 213.1656046046046,
+            "https://github.com/CM-04/metadata-studio#histogram": [
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 17,
+                "https://github.com/CM-04/metadata-studio#upper": 25.3,
+                "https://github.com/CM-04/metadata-studio#count": 4
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 25.3,
+                "https://github.com/CM-04/metadata-studio#upper": 33.6,
+                "https://github.com/CM-04/metadata-studio#count": 7
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 33.6,
+                "https://github.com/CM-04/metadata-studio#upper": 41.9,
+                "https://github.com/CM-04/metadata-studio#count": 22
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 41.9,
+                "https://github.com/CM-04/metadata-studio#upper": 50.2,
+                "https://github.com/CM-04/metadata-studio#count": 64
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 50.2,
+                "https://github.com/CM-04/metadata-studio#upper": 58.5,
+                "https://github.com/CM-04/metadata-studio#count": 140
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 58.5,
+                "https://github.com/CM-04/metadata-studio#upper": 66.8,
+                "https://github.com/CM-04/metadata-studio#count": 182
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 66.8,
+                "https://github.com/CM-04/metadata-studio#upper": 75.1,
+                "https://github.com/CM-04/metadata-studio#count": 237
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 75.1,
+                "https://github.com/CM-04/metadata-studio#upper": 83.4,
+                "https://github.com/CM-04/metadata-studio#count": 168
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 83.4,
+                "https://github.com/CM-04/metadata-studio#upper": 91.7,
+                "https://github.com/CM-04/metadata-studio#count": 120
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 91.7,
+                "https://github.com/CM-04/metadata-studio#upper": 100,
+                "https://github.com/CM-04/metadata-studio#count": 56
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#zero_count": 0,
+            "https://github.com/CM-04/metadata-studio#negative_count": 0,
+            "https://github.com/CM-04/metadata-studio#tukey_outlier_count": 6
+          },
+          {
+            "name": "column_8",
+            "titles": "writing score",
+            "datatype": "integer",
+            "https://github.com/CM-04/metadata-studio#source_header": "writing score",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "integer",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 1000,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 77,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.077,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "74"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 35,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "74",
+                "https://github.com/CM-04/metadata-studio#count": 35,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.035
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "70",
+                "https://github.com/CM-04/metadata-studio#count": 33,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.033
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "68",
+                "https://github.com/CM-04/metadata-studio#count": 31,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.031
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "73",
+                "https://github.com/CM-04/metadata-studio#count": 28,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.028
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "62",
+                "https://github.com/CM-04/metadata-studio#count": 27,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.027
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "80",
+                "https://github.com/CM-04/metadata-studio#count": 27,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.027
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "54",
+                "https://github.com/CM-04/metadata-studio#count": 25,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.025
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "67",
+                "https://github.com/CM-04/metadata-studio#count": 25,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.025
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "72",
+                "https://github.com/CM-04/metadata-studio#count": 25,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.025
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "76",
+                "https://github.com/CM-04/metadata-studio#count": 25,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.025
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "78",
+                "https://github.com/CM-04/metadata-studio#count": 25,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.025
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "66",
+                "https://github.com/CM-04/metadata-studio#count": 24,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "77",
+                "https://github.com/CM-04/metadata-studio#count": 24,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "82",
+                "https://github.com/CM-04/metadata-studio#count": 24,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "69",
+                "https://github.com/CM-04/metadata-studio#count": 23,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.023
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "64",
+                "https://github.com/CM-04/metadata-studio#count": 22,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.022
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "65",
+                "https://github.com/CM-04/metadata-studio#count": 22,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.022
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "75",
+                "https://github.com/CM-04/metadata-studio#count": 22,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.022
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "61",
+                "https://github.com/CM-04/metadata-studio#count": 21,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.021
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "52",
+                "https://github.com/CM-04/metadata-studio#count": 20,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#minimum": 10,
+            "https://github.com/CM-04/metadata-studio#maximum": 100,
+            "https://github.com/CM-04/metadata-studio#mean": 68.054,
+            "https://github.com/CM-04/metadata-studio#median": 69,
+            "https://github.com/CM-04/metadata-studio#quantiles": {
+              "https://github.com/CM-04/metadata-studio#p05": 42.95,
+              "https://github.com/CM-04/metadata-studio#p25": 57.75,
+              "https://github.com/CM-04/metadata-studio#p50": 69,
+              "https://github.com/CM-04/metadata-studio#p75": 79,
+              "https://github.com/CM-04/metadata-studio#p95": 92
+            },
+            "https://github.com/CM-04/metadata-studio#range_width": 90,
+            "https://github.com/CM-04/metadata-studio#interquartile_range": 21.25,
+            "https://github.com/CM-04/metadata-studio#sample_standard_deviation": 15.19565701086965,
+            "https://github.com/CM-04/metadata-studio#sample_variance": 230.907991991992,
+            "https://github.com/CM-04/metadata-studio#histogram": [
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 10,
+                "https://github.com/CM-04/metadata-studio#upper": 19,
+                "https://github.com/CM-04/metadata-studio#count": 2
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 19,
+                "https://github.com/CM-04/metadata-studio#upper": 28,
+                "https://github.com/CM-04/metadata-studio#count": 6
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 28,
+                "https://github.com/CM-04/metadata-studio#upper": 37,
+                "https://github.com/CM-04/metadata-studio#count": 14
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 37,
+                "https://github.com/CM-04/metadata-studio#upper": 46,
+                "https://github.com/CM-04/metadata-studio#count": 55
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 46,
+                "https://github.com/CM-04/metadata-studio#upper": 55,
+                "https://github.com/CM-04/metadata-studio#count": 126
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 55,
+                "https://github.com/CM-04/metadata-studio#upper": 64,
+                "https://github.com/CM-04/metadata-studio#count": 161
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 64,
+                "https://github.com/CM-04/metadata-studio#upper": 73,
+                "https://github.com/CM-04/metadata-studio#count": 223
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 73,
+                "https://github.com/CM-04/metadata-studio#upper": 82,
+                "https://github.com/CM-04/metadata-studio#count": 225
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 82,
+                "https://github.com/CM-04/metadata-studio#upper": 91,
+                "https://github.com/CM-04/metadata-studio#count": 120
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 91,
+                "https://github.com/CM-04/metadata-studio#upper": 100,
+                "https://github.com/CM-04/metadata-studio#count": 68
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#zero_count": 0,
+            "https://github.com/CM-04/metadata-studio#negative_count": 0,
+            "https://github.com/CM-04/metadata-studio#tukey_outlier_count": 5
+          }
+        ]
+      },
+      "https://github.com/CM-04/metadata-studio#row_count": 1000,
+      "https://github.com/CM-04/metadata-studio#column_count": 8,
+      "https://github.com/CM-04/metadata-studio#cell_count": 8000,
+      "https://github.com/CM-04/metadata-studio#missing_count": 0,
+      "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+      "https://github.com/CM-04/metadata-studio#non_missing_count": 8000,
+      "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+      "https://github.com/CM-04/metadata-studio#duplicate_row_count": 0,
+      "https://github.com/CM-04/metadata-studio#duplicate_row_percentage": 0.0
+    }
+  ],
+  "https://github.com/CM-04/metadata-studio#source_submitted_at": {
+    "@value": "2026-12-11T18:16:26.722130+00:00",
+    "@type": "xsd:dateTime"
+  }
+}

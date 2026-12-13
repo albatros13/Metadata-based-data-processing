@@ -1,0 +1,1579 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "@type": "TableGroup",
+  "dc:title": "netflix_titles",
+  "dc:description": "This CSV dataset contains 1 table and 8,807 records in total. Each worksheet or CSV table is profiled separately. Rows represent records; they do not necessarily represent unique people or independent observations.\n\nTable “netflix_titles.csv” has 8,807 rows and 12 columns. The columns include show_id, type, title, director, cast, country, date_added, release_year and others. Inferred column types: 1 integer column, 11 text columns.\n\nCompleteness: 4,307 of 105,684 cells are missing (4.08%). Missing values occur in 6 of 12 columns. The largest missing-value counts are in “director” (2,634; 29.91%); “country” (831; 9.44%); “cast” (825; 9.37%).\n\nNumeric summaries: “release_year” ranges from 1,925 to 2,021, with a mean of 2,014.180 across 8,807 available values.\n\n1 column is flagged as possible identifiers or codes based on their names. These flags are heuristics and do not establish uniqueness or relationships between tables.\n\nThis description is based on the observed file contents and configured import settings. Technical types and summary statistics do not establish the meaning of variables, measurement units, representativeness, or suitability for a research question. Numeric summaries use available values only; no imputation or privacy controls have been applied.",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "headerRowCount": 1,
+    "quoteChar": "\"",
+    "doubleQuote": true,
+    "lineTerminators": [
+      "\r\n"
+    ],
+    "trim": false,
+    "skipBlankRows": false
+  },
+  "https://github.com/CM-04/metadata-studio#source_import": {
+    "https://github.com/CM-04/metadata-studio#format": "CSV",
+    "https://github.com/CM-04/metadata-studio#encoding": "utf-8",
+    "https://github.com/CM-04/metadata-studio#delimiter": ",",
+    "https://github.com/CM-04/metadata-studio#decimal_separator": ".",
+    "https://github.com/CM-04/metadata-studio#missing_tokens": []
+  },
+  "notes": [
+    {
+      "rdfs:comment": "Profiles describe the imported source tables. Relative table URLs name normalized CSV renditions."
+    },
+    {
+      "rdfs:comment": "The titles property gives the header in the normalized CSV. The source_header annotation gives the input header."
+    },
+    {
+      "rdfs:comment": "Blank and whitespace-only source cells and configured missing tokens are treated as missing."
+    },
+    {
+      "rdfs:comment": "Normalized CSVs use UTF-8 NFC, blank fields for missing values, decimal points, lowercase booleans and ISO dates and times."
+    },
+    {
+      "rdfs:comment": "Absent statistical annotations are undefined or inapplicable. Observed extrema describe this file."
+    },
+    {
+      "rdfs:comment": "Rows are records, not necessarily unique people or patients."
+    },
+    {
+      "rdfs:comment": "Data types are technical estimates; meaning, measurement scale and units are not inferred from the values."
+    },
+    {
+      "rdfs:comment": "Frequencies show up to 20 values per column; this is an output limit, not a privacy control."
+    },
+    {
+      "rdfs:comment": "The first row is treated as the header. CSV fields containing only whitespace count as missing."
+    },
+    {
+      "rdfs:comment": "Column frequencies, distinctness and modes compare NFC-normalized, trimmed, case-sensitive text representations of non-missing cells. Ratios and proportions use non-missing cells as denominator. Repeated modes are capped at 20. With no repeated value, the mode list is empty."
+    },
+    {
+      "rdfs:comment": "Duplicate rows are occurrences after the first identical row, comparing all trimmed text cells and treating all recognized missing values as equal."
+    },
+    {
+      "rdfs:comment": "Numeric quantiles use linear interpolation at (n - 1) times the probability. Sample variance and standard deviation use n - 1 and require at least two observations. Numeric results beyond the supported floating-point range can be unavailable."
+    },
+    {
+      "rdfs:comment": "Numeric histograms use up to 10 equal-width bins, left-closed and right-open except that the last includes the observed maximum. A constant numeric column has one bin."
+    },
+    {
+      "rdfs:comment": "Tukey outlier counts include values strictly below Q1 - 1.5 times the IQR or above Q3 + 1.5 times the IQR. These are distributional flags, not confirmed errors. String lengths count Unicode code points after trimming; boolean counts combine case variants of true and false."
+    }
+  ],
+  "https://github.com/CM-04/metadata-studio#generator": "Metadata Studio 2.0",
+  "https://github.com/CM-04/metadata-studio#statistics_version": 2,
+  "https://github.com/CM-04/metadata-studio#generation_method": "deterministic_profiling_and_templates",
+  "https://github.com/CM-04/metadata-studio#privacy_controls_applied": false,
+  "https://github.com/CM-04/metadata-studio#table_count": 1,
+  "https://github.com/CM-04/metadata-studio#total_rows": 8807,
+  "https://github.com/CM-04/metadata-studio#total_cells": 105684,
+  "https://github.com/CM-04/metadata-studio#missing_count": 4307,
+  "https://github.com/CM-04/metadata-studio#missing_percentage": 4.0754,
+  "https://github.com/CM-04/metadata-studio#non_missing_count": 101377,
+  "https://github.com/CM-04/metadata-studio#completeness_percentage": 95.9246,
+  "tables": [
+    {
+      "url": "table-1.csv",
+      "dc:title": "netflix_titles.csv",
+      "tableSchema": {
+        "null": "",
+        "columns": [
+          {
+            "name": "show_id",
+            "titles": "show_id",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "show_id",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#inferred_role": "identifier_or_code_candidate",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 8807,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 8807,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 1.0,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [],
+            "https://github.com/CM-04/metadata-studio#mode_count": 1,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s10",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s100",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1000",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1001",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1002",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1003",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1004",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1005",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1006",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1007",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1008",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1009",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s101",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1010",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1011",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1012",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1013",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1014",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "s1015",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#min_length": 2,
+            "https://github.com/CM-04/metadata-studio#max_length": 5
+          },
+          {
+            "name": "type",
+            "titles": "type",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "type",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 8807,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 2,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.00022709208584080845,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "Movie"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 6131,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Movie",
+                "https://github.com/CM-04/metadata-studio#count": 6131,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.6961507891449983
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "TV Show",
+                "https://github.com/CM-04/metadata-studio#count": 2676,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.3038492108550017
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": false,
+            "https://github.com/CM-04/metadata-studio#min_length": 5,
+            "https://github.com/CM-04/metadata-studio#max_length": 7
+          },
+          {
+            "name": "title",
+            "titles": "title",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "title",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 8807,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 8806,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.9998864539570796,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "Consequences"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 2,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Consequences",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#Alive",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#AnneFrank - Parallel Stories",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#FriendButMarried",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#FriendButMarried 2",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#Roxy",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#Rucker50",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#Selfie",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#Selfie 69",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#blackAF",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#cats_the_mewvie",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "#realityhigh",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "'76",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "'89",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "(T)ERROR",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "(Un)Well",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "1 Chance 2 Dance",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "1 Mile to You",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "10 Days in Sun City",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "10 jours en or",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011354604292040422
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#min_length": 1,
+            "https://github.com/CM-04/metadata-studio#max_length": 104
+          },
+          {
+            "name": "director",
+            "titles": "director",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "director",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 2634,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 29.908,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 6173,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 70.092,
+            "https://github.com/CM-04/metadata-studio#unique_count": 4528,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.7335169285598574,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "Rajiv Chilaka"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 19,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Rajiv Chilaka",
+                "https://github.com/CM-04/metadata-studio#count": 19,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.003077919974080674
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Raúl Campos, Jan Suter",
+                "https://github.com/CM-04/metadata-studio#count": 18,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0029159241859711645
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Marcus Raboy",
+                "https://github.com/CM-04/metadata-studio#count": 16,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0025919326097521463
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Suhas Kadav",
+                "https://github.com/CM-04/metadata-studio#count": 16,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0025919326097521463
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Jay Karas",
+                "https://github.com/CM-04/metadata-studio#count": 14,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.002267941033533128
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Cathy Garcia-Molina",
+                "https://github.com/CM-04/metadata-studio#count": 13,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.002105945245423619
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Jay Chapman",
+                "https://github.com/CM-04/metadata-studio#count": 12,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00194394945731411
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Martin Scorsese",
+                "https://github.com/CM-04/metadata-studio#count": 12,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00194394945731411
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Youssef Chahine",
+                "https://github.com/CM-04/metadata-studio#count": 12,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00194394945731411
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Steven Spielberg",
+                "https://github.com/CM-04/metadata-studio#count": 11,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0017819536692046008
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Don Michael Paul",
+                "https://github.com/CM-04/metadata-studio#count": 10,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0016199578810950916
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "David Dhawan",
+                "https://github.com/CM-04/metadata-studio#count": 9,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0014579620929855823
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Fernando Ayllón",
+                "https://github.com/CM-04/metadata-studio#count": 8,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0012959663048760731
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Hakan Algül",
+                "https://github.com/CM-04/metadata-studio#count": 8,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0012959663048760731
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Johnnie To",
+                "https://github.com/CM-04/metadata-studio#count": 8,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0012959663048760731
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Kunle Afolayan",
+                "https://github.com/CM-04/metadata-studio#count": 8,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0012959663048760731
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Lance Bangs",
+                "https://github.com/CM-04/metadata-studio#count": 8,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0012959663048760731
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Quentin Tarantino",
+                "https://github.com/CM-04/metadata-studio#count": 8,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0012959663048760731
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Robert Rodriguez",
+                "https://github.com/CM-04/metadata-studio#count": 8,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0012959663048760731
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Ryan Polito",
+                "https://github.com/CM-04/metadata-studio#count": 8,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0012959663048760731
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#min_length": 2,
+            "https://github.com/CM-04/metadata-studio#max_length": 208
+          },
+          {
+            "name": "cast",
+            "titles": "cast",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "cast",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 825,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 9.3675,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 7982,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 90.6325,
+            "https://github.com/CM-04/metadata-studio#unique_count": 7692,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.9636682535705337,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "David Attenborough"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 19,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "David Attenborough",
+                "https://github.com/CM-04/metadata-studio#count": 19,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00238035580055124
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Vatsal Dubey, Julie Tejwani, Rupa Bhimani, Jigna Bhardwaj, Rajesh Kava, Mousam, Swapnil",
+                "https://github.com/CM-04/metadata-studio#count": 14,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0017539463793535455
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Samuel West",
+                "https://github.com/CM-04/metadata-studio#count": 10,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0012528188423953897
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Jeff Dunham",
+                "https://github.com/CM-04/metadata-studio#count": 7,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0008769731896767727
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Craig Sechler",
+                "https://github.com/CM-04/metadata-studio#count": 6,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0007516913054372337
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "David Spade, London Hughes, Fortune Feimster",
+                "https://github.com/CM-04/metadata-studio#count": 6,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0007516913054372337
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Kevin Hart",
+                "https://github.com/CM-04/metadata-studio#count": 6,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0007516913054372337
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Michela Luci, Jamie Watson, Eric Peterson, Anna Claire Bartlam, Nicolas Aqui, Cory Doran, Julie Lemieux, Derek McGrath",
+                "https://github.com/CM-04/metadata-studio#count": 6,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0007516913054372337
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Bill Burr",
+                "https://github.com/CM-04/metadata-studio#count": 5,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0006264094211976949
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Iliza Shlesinger",
+                "https://github.com/CM-04/metadata-studio#count": 5,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0006264094211976949
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Jim Gaffigan",
+                "https://github.com/CM-04/metadata-studio#count": 5,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0006264094211976949
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Aishwarya Rajesh, Vidhu, Surya Ganapathy, Madhuri, Pavel Navageethan, Avantika Vandanapu",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0005011275369581559
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Bill Hicks",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0005011275369581559
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Damandeep Singh Baggan, Smita Malhotra, Baba Sehgal",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0005011275369581559
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Dave Chappelle",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0005011275369581559
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Jay O. Sanders",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0005011275369581559
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Jerry Seinfeld",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0005011275369581559
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Jim Jefferies",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0005011275369581559
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Michela Luci, Jamie Watson, Anna Claire Bartlam, Dante Zee, Eric Peterson",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0005011275369581559
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Mike Birbiglia",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0005011275369581559
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#min_length": 3,
+            "https://github.com/CM-04/metadata-studio#max_length": 771
+          },
+          {
+            "name": "country",
+            "titles": "country",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "country",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 831,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 9.4357,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 7976,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 90.5643,
+            "https://github.com/CM-04/metadata-studio#unique_count": 748,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.09378134403209629,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "United States"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 2818,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "United States",
+                "https://github.com/CM-04/metadata-studio#count": 2818,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.3533099297893681
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "India",
+                "https://github.com/CM-04/metadata-studio#count": 972,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.12186559679037111
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "United Kingdom",
+                "https://github.com/CM-04/metadata-studio#count": 419,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.05253259779338014
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Japan",
+                "https://github.com/CM-04/metadata-studio#count": 245,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.03071715145436309
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "South Korea",
+                "https://github.com/CM-04/metadata-studio#count": 199,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024949849548645937
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Canada",
+                "https://github.com/CM-04/metadata-studio#count": 181,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02269307923771314
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Spain",
+                "https://github.com/CM-04/metadata-studio#count": 145,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01817953861584754
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "France",
+                "https://github.com/CM-04/metadata-studio#count": 124,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.015546639919759278
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Mexico",
+                "https://github.com/CM-04/metadata-studio#count": 110,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.013791374122367101
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Egypt",
+                "https://github.com/CM-04/metadata-studio#count": 106,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01328986960882648
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Turkey",
+                "https://github.com/CM-04/metadata-studio#count": 105,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.013164493480441323
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Nigeria",
+                "https://github.com/CM-04/metadata-studio#count": 95,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.011910732196589769
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Australia",
+                "https://github.com/CM-04/metadata-studio#count": 87,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.010907723169508526
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Taiwan",
+                "https://github.com/CM-04/metadata-studio#count": 81,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.010155466399197594
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Indonesia",
+                "https://github.com/CM-04/metadata-studio#count": 79,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.009904714142427282
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Brazil",
+                "https://github.com/CM-04/metadata-studio#count": 77,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00965396188565697
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Philippines",
+                "https://github.com/CM-04/metadata-studio#count": 75,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00940320962888666
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "United Kingdom, United States",
+                "https://github.com/CM-04/metadata-studio#count": 75,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00940320962888666
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "United States, Canada",
+                "https://github.com/CM-04/metadata-studio#count": 73,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00915245737211635
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Germany",
+                "https://github.com/CM-04/metadata-studio#count": 67,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.008400200601805416
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#min_length": 4,
+            "https://github.com/CM-04/metadata-studio#max_length": 123
+          },
+          {
+            "name": "date_added",
+            "titles": "date_added",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "date_added",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 10,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.1135,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 8797,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 99.8865,
+            "https://github.com/CM-04/metadata-studio#unique_count": 1714,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.19483914971012845,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "January 1, 2020"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 110,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "January 1, 2020",
+                "https://github.com/CM-04/metadata-studio#count": 110,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.012504262816869387
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "November 1, 2019",
+                "https://github.com/CM-04/metadata-studio#count": 91,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.010344435603046494
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "March 1, 2018",
+                "https://github.com/CM-04/metadata-studio#count": 75,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.008525633738774583
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "December 31, 2019",
+                "https://github.com/CM-04/metadata-studio#count": 74,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.008411958622257588
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "October 1, 2018",
+                "https://github.com/CM-04/metadata-studio#count": 71,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.008070933272706604
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "October 1, 2019",
+                "https://github.com/CM-04/metadata-studio#count": 62,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.007047857224053654
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "July 1, 2021",
+                "https://github.com/CM-04/metadata-studio#count": 60,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.006820506991019666
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "November 1, 2018",
+                "https://github.com/CM-04/metadata-studio#count": 60,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.006820506991019666
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "September 1, 2021",
+                "https://github.com/CM-04/metadata-studio#count": 56,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.006365806524951688
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "January 1, 2018",
+                "https://github.com/CM-04/metadata-studio#count": 55,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.006252131408434693
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "July 1, 2019",
+                "https://github.com/CM-04/metadata-studio#count": 52,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.005911106058883711
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "June 2, 2021",
+                "https://github.com/CM-04/metadata-studio#count": 51,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.005797430942366716
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "January 1, 2021",
+                "https://github.com/CM-04/metadata-studio#count": 49,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.005570080709332727
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "October 1, 2017",
+                "https://github.com/CM-04/metadata-studio#count": 47,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.005342730476298738
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "April 1, 2018",
+                "https://github.com/CM-04/metadata-studio#count": 44,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.005001705126747755
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "April 1, 2020",
+                "https://github.com/CM-04/metadata-studio#count": 43,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0048880300102307605
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "July 1, 2017",
+                "https://github.com/CM-04/metadata-studio#count": 42,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.004774354893713766
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "May 1, 2018",
+                "https://github.com/CM-04/metadata-studio#count": 42,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.004774354893713766
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "February 1, 2019",
+                "https://github.com/CM-04/metadata-studio#count": 41,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.004660679777196771
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "August 1, 2017",
+                "https://github.com/CM-04/metadata-studio#count": 40,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.004547004660679777
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#min_length": 11,
+            "https://github.com/CM-04/metadata-studio#max_length": 18
+          },
+          {
+            "name": "release_year",
+            "titles": "release_year",
+            "datatype": "integer",
+            "https://github.com/CM-04/metadata-studio#source_header": "release_year",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "integer",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 8807,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 74,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.008402407176109912,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "2018"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 1147,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2018",
+                "https://github.com/CM-04/metadata-studio#count": 1147,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.13023731122970364
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2017",
+                "https://github.com/CM-04/metadata-studio#count": 1032,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.11717951629385716
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2019",
+                "https://github.com/CM-04/metadata-studio#count": 1030,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.11695242420801635
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2020",
+                "https://github.com/CM-04/metadata-studio#count": 953,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.10820937890314522
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2016",
+                "https://github.com/CM-04/metadata-studio#count": 902,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.1024185307142046
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2021",
+                "https://github.com/CM-04/metadata-studio#count": 592,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0672192574088793
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2015",
+                "https://github.com/CM-04/metadata-studio#count": 560,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.06358578403542636
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2014",
+                "https://github.com/CM-04/metadata-studio#count": 352,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.03996820710798229
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2013",
+                "https://github.com/CM-04/metadata-studio#count": 288,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.032701260361076415
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2012",
+                "https://github.com/CM-04/metadata-studio#count": 237,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0269104121721358
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2010",
+                "https://github.com/CM-04/metadata-studio#count": 194,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02202793232655842
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2011",
+                "https://github.com/CM-04/metadata-studio#count": 185,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02100601794027478
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2009",
+                "https://github.com/CM-04/metadata-studio#count": 152,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01725899852390144
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2008",
+                "https://github.com/CM-04/metadata-studio#count": 136,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.015442261837174974
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2006",
+                "https://github.com/CM-04/metadata-studio#count": 96,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.010900420120358805
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2007",
+                "https://github.com/CM-04/metadata-studio#count": 88,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.009992051776995572
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2005",
+                "https://github.com/CM-04/metadata-studio#count": 80,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.009083683433632339
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2004",
+                "https://github.com/CM-04/metadata-studio#count": 64,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00726694674690587
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2003",
+                "https://github.com/CM-04/metadata-studio#count": 61,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.006926308618144658
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2002",
+                "https://github.com/CM-04/metadata-studio#count": 51,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.005790848188940615
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#minimum": 1925,
+            "https://github.com/CM-04/metadata-studio#maximum": 2021,
+            "https://github.com/CM-04/metadata-studio#mean": 2014.1801975701146,
+            "https://github.com/CM-04/metadata-studio#median": 2017,
+            "https://github.com/CM-04/metadata-studio#quantiles": {
+              "https://github.com/CM-04/metadata-studio#p05": 1997,
+              "https://github.com/CM-04/metadata-studio#p25": 2013,
+              "https://github.com/CM-04/metadata-studio#p50": 2017,
+              "https://github.com/CM-04/metadata-studio#p75": 2019,
+              "https://github.com/CM-04/metadata-studio#p95": 2021
+            },
+            "https://github.com/CM-04/metadata-studio#range_width": 96,
+            "https://github.com/CM-04/metadata-studio#interquartile_range": 6,
+            "https://github.com/CM-04/metadata-studio#sample_standard_deviation": 8.819312130833968,
+            "https://github.com/CM-04/metadata-studio#sample_variance": 77.78026646107517,
+            "https://github.com/CM-04/metadata-studio#histogram": [
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 1925,
+                "https://github.com/CM-04/metadata-studio#upper": 1934.6,
+                "https://github.com/CM-04/metadata-studio#count": 1
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 1934.6,
+                "https://github.com/CM-04/metadata-studio#upper": 1944.2,
+                "https://github.com/CM-04/metadata-studio#count": 8
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 1944.2,
+                "https://github.com/CM-04/metadata-studio#upper": 1953.8,
+                "https://github.com/CM-04/metadata-studio#count": 7
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 1953.8,
+                "https://github.com/CM-04/metadata-studio#upper": 1963.4,
+                "https://github.com/CM-04/metadata-studio#count": 21
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 1963.4,
+                "https://github.com/CM-04/metadata-studio#upper": 1973,
+                "https://github.com/CM-04/metadata-studio#count": 27
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 1973,
+                "https://github.com/CM-04/metadata-studio#upper": 1982.6,
+                "https://github.com/CM-04/metadata-studio#count": 99
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 1982.6,
+                "https://github.com/CM-04/metadata-studio#upper": 1992.2,
+                "https://github.com/CM-04/metadata-studio#count": 150
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 1992.2,
+                "https://github.com/CM-04/metadata-studio#upper": 2001.8,
+                "https://github.com/CM-04/metadata-studio#count": 294
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 2001.8,
+                "https://github.com/CM-04/metadata-studio#upper": 2011.4,
+                "https://github.com/CM-04/metadata-studio#count": 1107
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#lower": 2011.4,
+                "https://github.com/CM-04/metadata-studio#upper": 2021,
+                "https://github.com/CM-04/metadata-studio#count": 7093
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#zero_count": 0,
+            "https://github.com/CM-04/metadata-studio#negative_count": 0,
+            "https://github.com/CM-04/metadata-studio#tukey_outlier_count": 719
+          },
+          {
+            "name": "rating",
+            "titles": "rating",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "rating",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 4,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0454,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 8803,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 99.9546,
+            "https://github.com/CM-04/metadata-studio#unique_count": 17,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.001931159831875497,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "TV-MA"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 3207,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "TV-MA",
+                "https://github.com/CM-04/metadata-studio#count": 3207,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.36430762240145403
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "TV-14",
+                "https://github.com/CM-04/metadata-studio#count": 2160,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.24537089628535727
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "TV-PG",
+                "https://github.com/CM-04/metadata-studio#count": 863,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.09803476087697376
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "R",
+                "https://github.com/CM-04/metadata-studio#count": 799,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.09076451209814836
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "PG-13",
+                "https://github.com/CM-04/metadata-studio#count": 490,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.05566284221288197
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "TV-Y7",
+                "https://github.com/CM-04/metadata-studio#count": 334,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.037941610814495055
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "TV-Y",
+                "https://github.com/CM-04/metadata-studio#count": 307,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.034874474610928095
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "PG",
+                "https://github.com/CM-04/metadata-studio#count": 287,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.032602521867545156
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "TV-G",
+                "https://github.com/CM-04/metadata-studio#count": 220,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024991480177212314
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "NR",
+                "https://github.com/CM-04/metadata-studio#count": 80,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00908781097353175
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "G",
+                "https://github.com/CM-04/metadata-studio#count": 41,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.004657503123935022
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "TV-Y7-FV",
+                "https://github.com/CM-04/metadata-studio#count": 6,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0006815858230148812
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "NC-17",
+                "https://github.com/CM-04/metadata-studio#count": 3,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0003407929115074406
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "UR",
+                "https://github.com/CM-04/metadata-studio#count": 3,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0003407929115074406
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "66 min",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011359763716914689
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "74 min",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011359763716914689
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "84 min",
+                "https://github.com/CM-04/metadata-studio#count": 1,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00011359763716914689
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": false,
+            "https://github.com/CM-04/metadata-studio#min_length": 1,
+            "https://github.com/CM-04/metadata-studio#max_length": 8
+          },
+          {
+            "name": "duration",
+            "titles": "duration",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "duration",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 3,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0341,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 8804,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 99.9659,
+            "https://github.com/CM-04/metadata-studio#unique_count": 220,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.024988641526578828,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "1 Season"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 1793,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "1 Season",
+                "https://github.com/CM-04/metadata-studio#count": 1793,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.20365742844161744
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "2 Seasons",
+                "https://github.com/CM-04/metadata-studio#count": 425,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.04827351203998183
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "3 Seasons",
+                "https://github.com/CM-04/metadata-studio#count": 199,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.022603362108132668
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "90 min",
+                "https://github.com/CM-04/metadata-studio#count": 152,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.017264879600181735
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "93 min",
+                "https://github.com/CM-04/metadata-studio#count": 146,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.016583371194911403
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "94 min",
+                "https://github.com/CM-04/metadata-studio#count": 146,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.016583371194911403
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "97 min",
+                "https://github.com/CM-04/metadata-studio#count": 146,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.016583371194911403
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "91 min",
+                "https://github.com/CM-04/metadata-studio#count": 144,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01635620172648796
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "95 min",
+                "https://github.com/CM-04/metadata-studio#count": 137,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.015561108587005906
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "96 min",
+                "https://github.com/CM-04/metadata-studio#count": 130,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.014766015447523853
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "92 min",
+                "https://github.com/CM-04/metadata-studio#count": 129,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01465243071331213
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "102 min",
+                "https://github.com/CM-04/metadata-studio#count": 122,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.013857337573830078
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "98 min",
+                "https://github.com/CM-04/metadata-studio#count": 120,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.013630168105406633
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "99 min",
+                "https://github.com/CM-04/metadata-studio#count": 118,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01340299863698319
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "101 min",
+                "https://github.com/CM-04/metadata-studio#count": 116,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.013175829168559746
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "88 min",
+                "https://github.com/CM-04/metadata-studio#count": 116,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.013175829168559746
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "103 min",
+                "https://github.com/CM-04/metadata-studio#count": 114,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.012948659700136301
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "106 min",
+                "https://github.com/CM-04/metadata-studio#count": 111,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.012607905497501137
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "100 min",
+                "https://github.com/CM-04/metadata-studio#count": 108,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01226715129486597
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "89 min",
+                "https://github.com/CM-04/metadata-studio#count": 106,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.012039981826442525
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#min_length": 5,
+            "https://github.com/CM-04/metadata-studio#max_length": 10
+          },
+          {
+            "name": "listed_in",
+            "titles": "listed_in",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "listed_in",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 8807,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 514,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.058362666061087774,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "Dramas, International Movies"
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 362,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Dramas, International Movies",
+                "https://github.com/CM-04/metadata-studio#count": 362,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.04110366753718633
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Documentaries",
+                "https://github.com/CM-04/metadata-studio#count": 359,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.04076302940842512
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Stand-Up Comedy",
+                "https://github.com/CM-04/metadata-studio#count": 334,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.03792437833541501
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Comedies, Dramas, International Movies",
+                "https://github.com/CM-04/metadata-studio#count": 274,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.031111615760190756
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Dramas, Independent Movies, International Movies",
+                "https://github.com/CM-04/metadata-studio#count": 252,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.028613602815941865
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Kids' TV",
+                "https://github.com/CM-04/metadata-studio#count": 220,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.024980129442488928
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Children & Family Movies",
+                "https://github.com/CM-04/metadata-studio#count": 215,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02441239922788691
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Children & Family Movies, Comedies",
+                "https://github.com/CM-04/metadata-studio#count": 201,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02282275462700125
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Documentaries, International Movies",
+                "https://github.com/CM-04/metadata-studio#count": 186,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.021119563983195186
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Dramas, International Movies, Romantic Movies",
+                "https://github.com/CM-04/metadata-studio#count": 180,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.02043828772567276
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Comedies, International Movies",
+                "https://github.com/CM-04/metadata-studio#count": 176,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.019984103553991144
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Comedies, International Movies, Romantic Movies",
+                "https://github.com/CM-04/metadata-studio#count": 152,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01725899852390144
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Dramas",
+                "https://github.com/CM-04/metadata-studio#count": 138,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.015669353923015782
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Dramas, International Movies, Thrillers",
+                "https://github.com/CM-04/metadata-studio#count": 134,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.015215169751334166
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Action & Adventure, Dramas, International Movies",
+                "https://github.com/CM-04/metadata-studio#count": 132,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.014988077665493357
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Action & Adventure",
+                "https://github.com/CM-04/metadata-studio#count": 128,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01453389349381174
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "International TV Shows, TV Dramas",
+                "https://github.com/CM-04/metadata-studio#count": 121,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.013739071193368911
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Comedies, Dramas, Independent Movies",
+                "https://github.com/CM-04/metadata-studio#count": 116,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.01317134097876689
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Comedies",
+                "https://github.com/CM-04/metadata-studio#count": 110,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.012490064721244464
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Crime TV Shows, International TV Shows, TV Dramas",
+                "https://github.com/CM-04/metadata-studio#count": 110,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.012490064721244464
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#min_length": 6,
+            "https://github.com/CM-04/metadata-studio#max_length": 79
+          },
+          {
+            "name": "description",
+            "titles": "description",
+            "datatype": "string",
+            "https://github.com/CM-04/metadata-studio#source_header": "description",
+            "https://github.com/CM-04/metadata-studio#inferred_type": "string",
+            "https://github.com/CM-04/metadata-studio#datatype_method": "inferred_from_values_and_column_name",
+            "https://github.com/CM-04/metadata-studio#missing_count": 0,
+            "https://github.com/CM-04/metadata-studio#missing_percentage": 0.0,
+            "https://github.com/CM-04/metadata-studio#non_missing_count": 8807,
+            "https://github.com/CM-04/metadata-studio#completeness_percentage": 100.0,
+            "https://github.com/CM-04/metadata-studio#unique_count": 8775,
+            "https://github.com/CM-04/metadata-studio#distinct_ratio": 0.996366526626547,
+            "https://github.com/CM-04/metadata-studio#is_constant": false,
+            "https://github.com/CM-04/metadata-studio#modes": [
+              "Paranormal activity at a lush, abandoned property alarms a group eager to redevelop the site, but the eerie events may not be as unearthly as they think."
+            ],
+            "https://github.com/CM-04/metadata-studio#mode_count": 4,
+            "https://github.com/CM-04/metadata-studio#modes_truncated": false,
+            "https://github.com/CM-04/metadata-studio#frequency_limit": 20,
+            "https://github.com/CM-04/metadata-studio#frequencies": [
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Paranormal activity at a lush, abandoned property alarms a group eager to redevelop the site, but the eerie events may not be as unearthly as they think.",
+                "https://github.com/CM-04/metadata-studio#count": 4,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.0004541841716816169
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "A surly septuagenarian gets another chance at her 20s after having her photo snapped at a studio that magically takes 50 years off her life.",
+                "https://github.com/CM-04/metadata-studio#count": 3,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00034063812876121267
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Challenged to compose 100 songs before he can marry the girl he loves, a tortured but passionate singer-songwriter embarks on a poignant musical journey.",
+                "https://github.com/CM-04/metadata-studio#count": 3,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00034063812876121267
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Multiple women report their husbands as missing but when it appears they are looking for the same man, a police officer traces their cryptic connection.",
+                "https://github.com/CM-04/metadata-studio#count": 3,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00034063812876121267
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "A budding politician has devious plans to rise in the ranks — until an unexpected new presence begins to interfere with his every crooked move.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "A scheming matriarch plots to cut off her disabled stepson and his wife from the family fortune, creating a division within the clan.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "A young Han Solo tries to settle an old score with the help of his new buddy Chewbacca, a crew of space smugglers and a cunning old friend.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "After devastating terror attacks in Norway, a young survivor, grieving families and the country rally for justice and healing. Based on a true story.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "After growing up enduring criticism from his father, a young man finds his world shaken upon learning he was switched at birth with a millionaire’s son.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "An affable, newly appointed college warden proves to be no ordinary man when an old enemy resurfaces and exposes his complicated, violent past.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "An aspiring musician battles age-old caste divides to be able to learn the art of a classical instrument from a traditionalist, veteran percussionist.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "As a blind librarian, dispirited cricketer and desolate psychiatrist each seek retribution and release, their lives overlap under eerie influences.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "As a psychology professor faces Alzheimer's, his daughter and her three close female friends experience romance, marriage, heartbreak and tragedy.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "As a series of murders hit close to home, a video game designer with post-traumatic stress must confront her demons, or risk becoming their victim.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "As a woman scours Hyderabad for her missing husband, she becomes entangled in a conspiracy that suggests there’s more to the mystery than meets the eye.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Born into a small town controlled by the mafia, an irate young woman seeks revenge on the forces that tore apart and wrongfully imprisoned her family.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Cora has three sons and a daughter and she´s almost 80. One day during a family reunion the big question comes up: who will be her heir?",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "From controversial cartoonist to powerful Mumbai politician, this biopic maps the meteoric rise of far-right Shiv Sena party founder, Bal Thackeray.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "Mistakenly accused of an attack on the Fourth Raikage, ninja Naruto is imprisoned in the impenetrable Hozuki Castle and his powers are sealed.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              },
+              {
+                "https://github.com/CM-04/metadata-studio#value": "On India's Independence Day, a zany mishap in a Mumbai chawl disrupts a young love story while compelling the residents to unite in aid of a little boy.",
+                "https://github.com/CM-04/metadata-studio#count": 2,
+                "https://github.com/CM-04/metadata-studio#proportion": 0.00022709208584080845
+              }
+            ],
+            "https://github.com/CM-04/metadata-studio#frequencies_truncated": true,
+            "https://github.com/CM-04/metadata-studio#min_length": 61,
+            "https://github.com/CM-04/metadata-studio#max_length": 248
+          }
+        ]
+      },
+      "https://github.com/CM-04/metadata-studio#row_count": 8807,
+      "https://github.com/CM-04/metadata-studio#column_count": 12,
+      "https://github.com/CM-04/metadata-studio#cell_count": 105684,
+      "https://github.com/CM-04/metadata-studio#missing_count": 4307,
+      "https://github.com/CM-04/metadata-studio#missing_percentage": 4.0754,
+      "https://github.com/CM-04/metadata-studio#non_missing_count": 101377,
+      "https://github.com/CM-04/metadata-studio#completeness_percentage": 95.9246,
+      "https://github.com/CM-04/metadata-studio#duplicate_row_count": 0,
+      "https://github.com/CM-04/metadata-studio#duplicate_row_percentage": 0.0
+    }
+  ],
+  "https://github.com/CM-04/metadata-studio#source_submitted_at": {
+    "@value": "2026-12-11T13:55:53.431546+00:00",
+    "@type": "xsd:dateTime"
+  }
+}
